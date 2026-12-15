@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0d1117">
+    <meta name="description" content="Turn a contribution graph into a beat with CommitBeat.">
+    <title>CommitBeat — make your commits move</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="CommitBeat home">
+          <span class="brand-mark" aria-hidden="true">⌘</span>
+          <span>CommitBeat</span>
+        </a>
+        <span class="topbar-note"><span class="status-dot"></span> AUDIO ENGINE READY</span>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="page-title">
+          <div class="hero-copy">
+            <p class="eyebrow">YOUR CONTRIBUTIONS, IN A DIFFERENT KEY</p>
+            <h1 id="page-title">Make your commits <span>move.</span></h1>
+            <p class="subtitle">A little code. A little rhythm. Make something that sounds like you.</p>
+            <p class="byline">Built with GitHub Copilot Fusion</p>
+          </div>
+          <div class="visualizer-card" aria-label="Live audio visualizer">
+            <div class="visualizer-heading">
+              <span><span class="live-dot"></span> LIVE OUTPUT</span>
+              <span id="audio-state">READY</span>
+            </div>
+            <div class="visualizer" id="visualizer" aria-hidden="true"></div>
+            <div class="visualizer-footer"><span>COMMITBEAT SYNTH</span><span>WEB AUDIO</span></div>
+          </div>
+        </section>
+
+        <section class="studio-card" aria-label="Beat sequencer">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">THE PLAYGROUND</p>
+              <h2>Contribution sequencer</h2>
+            </div>
+            <span class="step-count">16-STEP LOOP <span class="step-indicator" id="step-indicator">—</span></span>
+          </div>
+
+          <div class="transport">
+            <div class="transport-actions">
+              <button class="play-button" id="play-button" type="button" aria-label="Play beat">
+                <span class="play-icon" aria-hidden="true">▶</span><span id="play-label">Play beat</span>
+              </button>
+              <button class="button button-secondary" id="clear-button" type="button">Clear</button>
+              <button class="button button-secondary" id="random-button" type="button"><span aria-hidden="true">✦</span> Randomize</button>
+            </div>
+            <label class="tempo-control" for="tempo">
+              <span class="tempo-label">TEMPO</span>
+              <input id="tempo" type="range" min="80" max="160" value="112">
+              <output id="tempo-value" for="tempo">112 <small>BPM</small></output>
+            </label>
+          </div>
+
+          <div class="presets">
+            <span class="preset-label">START WITH A VIBE</span>
+            <div class="preset-buttons" role="group" aria-label="Beat presets">
+              <button class="preset-button is-selected" data-preset="copilot" type="button"><span class="preset-dot dot-green"></span> Copilot Day</button>
+              <button class="preset-button" data-preset="midnight" type="button"><span class="preset-dot dot-violet"></span> Midnight Deploy</button>
+              <button class="preset-button" data-preset="merge" type="button"><span class="preset-dot dot-orange"></span> Merge Conflict</button>
+            </div>
+          </div>
+
+          <div class="grid-card">
+            <div class="grid-toolbar">
+              <div><span class="grid-title">YOUR BEAT</span><span class="grid-hint">Click to cycle · drag to paint</span></div>
+              <button class="copy-button" id="copy-button" type="button"><span aria-hidden="true">↗</span> Copy share link</button>
+            </div>
+            <div class="sequencer-scroll">
+              <div class="sequencer" id="sequencer" aria-label="16-step beat pattern"></div>
+            </div>
+            <div class="grid-legend">
+              <span>LESS</span>
+              <span class="legend-swatch level-0"></span>
+              <span class="legend-swatch level-1"></span>
+              <span class="legend-swatch level-2"></span>
+              <span class="legend-swatch level-3"></span>
+              <span class="legend-swatch level-4"></span>
+              <span>MORE</span>
+              <span class="legend-note">Intensity controls volume</span>
+            </div>
+          </div>
+          <p class="status-message" id="status-message" role="status" aria-live="polite">Ready when you are. Press Space to play.</p>
+        </section>
+
+        <footer class="footer">
+          <span>ONE LOOP. INFINITE POSSIBILITIES.</span>
+          <span>NO SAMPLES. JUST SIGNAL.</span>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
